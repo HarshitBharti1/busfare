@@ -1,0 +1,21 @@
+class Vehicle:
+    def __init__(self, name, max_speed):
+        self.name = name
+        self.max_speed = max_speed
+
+class Bus(Vehicle):
+    def __init__(self, name, max_speed, seating_capacity, fare_per_seat):
+        super().__init__(name, max_speed)
+        self.seating_capacity = seating_capacity
+        self.fare_per_seat = fare_per_seat
+
+    def total_fare(self):
+        return self.seating_capacity * self.fare_per_seat
+
+bus1 = Bus("City Express", 80, 50, 20)
+
+print(f"Bus Name: {bus1.name}")
+print(f"Max Speed: {bus1.max_speed} km/h")
+print(f"Seating Capacity: {bus1.seating_capacity}")
+print(f"Fare per Seat: ${bus1.fare_per_seat}")
+print(f"Total Fare: ${bus1.total_fare()}")
